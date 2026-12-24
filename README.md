@@ -1,155 +1,43 @@
 # Gerenciador de Contatos
 
-Este projeto é uma aplicação de gerenciamento de contatos desenvolvida como parte do teste técnico para a vaga de desenvolvedor ReactJS PL na UEX Tecnologia. A aplicação segue as diretrizes do desafio proposto e utiliza boas práticas de desenvolvimento para garantir um código limpo, reutilizável e de fácil manutenção.
+Aplicação React para cadastrar contatos e ver cada um no mapa. Feita em janeiro de 2025 como teste técnico para uma vaga de desenvolvedor React.
 
----
+![Lista de contatos e mapa](public/contatos-mapa.png)
 
-## Funcionalidades Principais
+## Funcionalidades
 
-1. **Cadastro de Usuário**:
-   - Permite que o usuário se registre com e-mail e senha.
-   - Validação para evitar múltiplos cadastros com o mesmo e-mail.
+- Cadastro e login, com rotas protegidas.
+- Adicionar, editar e excluir contatos.
+- Preenchimento do endereço a partir do CEP, com o ViaCEP.
+- Busca das coordenadas do endereço, com o PositionStack.
+- Localização do contato no Google Maps, com marcador e estilo próprios.
+- Filtros por nome e por endereço.
 
-2. **Login e Logout**:
-   - Sistema de autenticação com validação de login.
-   - Apenas usuários autenticados podem acessar a lista de contatos.
+## Tecnologias
 
-3. **Gerenciamento de Contatos**:
-   - Adicionar contatos.
-   - Validação de CPF para evitar duplicidades e garantir conformidade com o algoritmo oficial.
-   - Validação de Nome para evitar nomes muito curtos.
-   - Salvamento de dados no LocalStorage para persistência.
+React 18, Material UI, React Router, Axios, Google Maps, PositionStack e ViaCEP.
 
-4. **Ajuda no Cadastro de Endereços**:
-   - Integração com a API do ViaCEP para preenchimento automático de endereço ao informar o CEP.
-   - Integração com PositionStack para buscar coordenadas.
-   - Mensagens de feedback para erros de CEP inválido ou não encontrado.
+## Rodando localmente
 
-5. **Integração com Google Maps**:
-   - Exibição da localização do contato no mapa.
-   - Marcador personalizado (estilo Luigi).
-   - Estilo escuro do mapa com destaques em verde, harmonizando com o tema Luigi.
-
-6. **Exclusão de Conta**:
-   - Permite que o usuário exclua sua conta, removendo todos os dados do LocalStorage.
-   - Alerta de confirmação para evitar exclusões acidentais.
-
-7. **Filtro e Ordenação de Contatos**:
-   - Pesquisa por nome ou CPF.
-   - Lista ordenada alfabeticamente por padrão.
-
----
-
-## Tecnologias Utilizadas
-
-- **ReactJS**: Biblioteca principal para desenvolvimento da interface.
-- **Material-UI**: Para criação de componentes estilizados seguindo o Material Design V3.
-- **LocalStorage**: Para armazenamento persistente dos dados do usuário e contatos.
-- **Google Maps API**: Para integração do mapa e obtenção de coordenadas geográficas.
-- **PositionStack**: Para obtenção de coordenadas geográficas.
-- **ViaCEP API**: Para busca de endereços a partir do CEP.
-
----
-
-## Como Rodar o Projeto
-
-1. Clone este repositório:
-   ```bash
-   git clone https://github.com/seu-usuario/gerenciador-de-contatos.git
-   ```
-
-2. Instale as dependências:
-   ```bash
-   npm install
-   ```
-
-3. Adicione sua chave da Google Maps API e PositionStack no arquivo `ContactList.js`:
-   ```env
-   apiKey: 'AIzaSyAygWrPYHFVzL0zblaZPkRcgIFZkBNAW9...' // Google Maps API
-   access_key: '0f5fdbd711e9fe46085d4b0c239ec384...' // PositionStack
-   ```
-
-4. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm start
-   ```
-
-5. Acesse a aplicação em [http://localhost:3000](http://localhost:3000).
-
----
-
-## Estrutura do Projeto
-
-```
-/src
-├── components
-│   ├── Auth
-│   │   ├── Login.js
-│   │   └── SignUp.js
-│   ├── Contact
-│   │   ├── ContactList.js
-│   │   └── ContactForm.js
-│   └── Shared
-│       └── Header.js
-├── context
-│   ├── AuthContext.js
-│   └── ContactContext.js
-├── styles
-│   ├── theme.js
-├── App.js
-└── index.js
+```bash
+git clone https://github.com/luigibreda/uex-contact-manager.git
+cd uex-contact-manager
+npm install
+npm start
 ```
 
----
+O mapa e as coordenadas precisam de chaves suas do Google Maps e do PositionStack, configuradas em `src/components/Contact/ContactList.js`.
 
-## Prints do Sistema
+## Telas
 
-### 1. Tela de Login
-![Tela de Login](public/tela-login.png)
+| Login | Cadastro |
+| --- | --- |
+| ![Login](public/tela-login.png) | ![Cadastro](public/tela-registro.png) |
 
-### 2. Tela de Registro
-![Tela de Registro](public/tela-registro.png)
+| Contatos | Novo contato |
+| --- | --- |
+| ![Contatos](public/tela-contatos.png) | ![Novo contato](public/modal-contato.png) |
 
-### 3. Tela Principal (Lista de Contatos)
-![Tela Principal](public/tela-contatos.png)
+## Limitações
 
-### 4. Modal de Adicionar Contato
-![Adicionar Contato](public/modal-contato.png)
-
-### 5. Contato no Mapa
-![Contato no Mapa](public/contatos-mapa.png)
-
----
-
-## Como o Projeto Atende ao Desafio
-
-### Requisitos Atendidos
-
-- **Cadastro e Login:**
-  - Implementado com validações básicas de e-mail e senha.
-
-- **Gerenciamento de Contatos:**
-  - Inclusão de contatos com validações específicas (CPF, Nome e Endereço).
-  - Persistência no LocalStorage.
-
-- **Ajuda no Preenchimento do Endereço:**
-  - Integração com a API do ViaCEP para busca de endereços.
-  - Integração com PositionStack para buscar coordenadas.
-
-- **Exibição no Google Maps:**
-  - Mapa estilizado e marcador personalizado.
-
-- **Filtro e Ordenação:**
-  - Pesquisa dinâmica por nome ou CPF.
-
-- **Exclusão de Conta:**
-  - Função de exclusão com alerta de confirmação.
-
----
-
-## Contato
-Se tiver dúvidas ou precisar de mais informações:
-
-- **Email:** luigimatheus@hotmail.com
-- **GitHub:** [https://github.com/luigibreda](https://github.com/luigibreda)
-
+Não há backend: usuários, senhas e contatos ficam no LocalStorage do navegador, sem criptografia. Isso serve para a demonstração, não para produção.
